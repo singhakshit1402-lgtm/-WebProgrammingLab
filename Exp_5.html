@@ -2,65 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Experiment 5 - Student Registration Form</title>
 </head>
 <body>
-    <h1 align="center">Student Registration From</h1>
+
+    <h1 align="center">Student Registration Form</h1>
     <hr>
-    <br>
+
     <form method="post" action="submit.html" align="center">
-        <div>
-            <label for="Full Name">Full Name</label>
-            <input type="text" name="full name" placeholder="Enter Your Full Name" required>
-        </div>
-        <br>
-        <div>
-            <label for="Email">E-mail</label>
-            <input type="text" name="Email" placeholder="Enter Your E-mail Address" required>
-        </div>
-        <br>
-        <div>
-            <label for="Password">Password</label>
-            <input type="password" name="Password" placeholder="Enter Password" required>
-        </div>
-        <br>
-        <div>
-            <label for="Gender">Gender : </label>
-            <input type="radio" name="Gender" value="male" placeholder="Male" required>Male
-            <input type="radio" name="Gender" value="female" placeholder="Femle"required>Female
-            <input type="radio" name="Gender" value="other" placeholder="Other" required>Other
-        </div>
-        <br>
-        <div>
-            <label for="Course">Course : </label>
-            <select name="Course" id="Course" required>
-                <option value="Course">Select Course</option>
-                <option value="BTech">BTech</option>
-                <option value="MTech">MTech</option>
-                <option value="BCA">BCA</option>
-                <option value="MCA">MCA</option>
-                <option value="MBA">MBA</option>
-            </select>
-        </div>
-        <br>
-        <div>
-            <label for="Contact">Contact : </label>
-            <input type="tel" name="Contact" placeholder="Enter Phone Number">
-        </div>
-        <br>
-        <div>
-            <label for="Address">Address :</label>
-            <br>
-            <textarea name="Address" rows="4" cols="40" placeholder="Enter Your Address"></textarea>
-        </div>
-        <br>
-        <div>
-            <button type="submit">Register</button>
-            <button type="reset">Reset</button>
-        </div>
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="fullname" placeholder="Enter your full name" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter valid email address" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required><br><br>
+
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="Male" required>
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label>
+        <input type="radio" id="other" name="gender" value="Other">
+        <label for="other">Other</label><br><br>
+
+        <label for="course">Course:</label>
+        <select id="course" name="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="cse">B.Tech - CSE</option>
+            <option value="it">B.Tech - IT</option>
+            <option value="ece">B.Tech - ECE</option>
+            <option value="bca">BCA</option>
+        </select><br><br>
+
+        <label for="contact">Contact No:</label>
+        <input type="tel" id="contact" name="contact" placeholder="Enter phone number" required><br><br>
+
+        <label for="address">Address:</label><br>
+        <textarea id="address" name="address" rows="4" cols="35" placeholder="Enter your address" required></textarea><br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
     </form>
-    <hr><br>
-    <footer align="center">&copy;2026 Name:Akshit Singh ; </footer>
+
+    <hr>
+    <p align="center">&copy; 2026 Student Registration Portal</p>
+
 </body>
 </html>
