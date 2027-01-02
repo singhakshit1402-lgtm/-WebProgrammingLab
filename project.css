@@ -1,0 +1,683 @@
+/* Reset & Apple SF Typography */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --text-dark: #1d1d1f;
+  --text-light: #f5f5f7;
+  --text-muted: #6e6e73;
+  --bg-light: #f5f5f7;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.state-input,
+.color-radio {
+  display: none;
+}
+
+/* 1. EXACT APPLE 44px FROSTED NAVBAR */
+.global-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: 44px;
+  background: rgba(22, 22, 23, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.nav-inner {
+  max-width: 1024px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-icon {
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-icon:hover {
+  color: #ffffff;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 26px;
+}
+
+.nav-list a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.nav-list a:hover {
+  color: #ffffff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* OUR TOUCH #1: Subtle Quick-Spec Pill in Navbar */
+.spec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f5f5f7;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.25s;
+}
+
+.spec-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.spec-toggle .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86868b;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+#quick-specs:checked ~ .global-nav .spec-toggle {
+  background: var(--apple-blue);
+}
+
+#quick-specs:checked ~ .global-nav .spec-toggle .dot {
+  background: #30d158;
+  box-shadow: 0 0 6px #30d158;
+}
+
+/* 2. APPLE PROMO RIBBON */
+.ribbon {
+  background: #f5f5f7;
+  color: var(--text-dark);
+  text-align: center;
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+.ribbon a {
+  color: var(--apple-blue);
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.ribbon a:hover {
+  text-decoration: underline;
+}
+
+/* 3. FULL-BLEED HERO SECTIONS */
+.hero {
+  position: relative;
+  min-height: 580px;
+  padding: 55px 20px 36px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  overflow: hidden;
+}
+
+.headline {
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+}
+
+.subhead {
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  margin: 6px 0 18px;
+}
+
+.cta-links {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* Exact Apple Pill Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 21px;
+  border-radius: 980px;
+  font-size: 17px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-blue {
+  background: var(--apple-blue);
+  color: #ffffff;
+}
+
+.btn-blue:hover {
+  background: var(--apple-blue-hover);
+}
+
+.btn-outline-blue {
+  border: 1px solid var(--apple-blue);
+  color: #2997ff;
+}
+
+.btn-outline-blue:hover {
+  background: var(--apple-blue);
+  color: #ffffff;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.btn-outline-white {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-outline-white:hover {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+/* HERO 1: iPhone 16 Pro */
+.hero-pro {
+  background: #000000;
+  color: var(--text-light);
+}
+
+.pro-stage {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pro-phone {
+  width: 220px;
+  height: 290px;
+  border-radius: 38px;
+  border: 6px solid #bfa48f; /* Default: Desert Titanium */
+  background: linear-gradient(155deg, #2b211a 0%, #0d0d0f 65%);
+  box-shadow: 0 0 60px rgba(191, 164, 143, 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 36px;
+  transition: all 0.4s ease;
+}
+
+.pro-island {
+  width: 68px;
+  height: 19px;
+  border-radius: 999px;
+  background: #000000;
+}
+
+.pro-wordmark {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fff5eb, #bfa48f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* OUR TOUCH #2: Pure CSS Titanium Switcher */
+.finish-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.finish-label {
+  font-size: 12px;
+  color: #86868b;
+}
+
+.swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.s-desert { background: #bfa48f; }
+.s-natural { background: #c2bcb2; }
+.s-white { background: #f2f1ed; }
+.s-black { background: #3c3c3d; }
+
+/* Active Ring & Dynamic Phone Color Changes */
+#c-desert:checked ~ .pro-stage .s-desert,
+#c-natural:checked ~ .pro-stage .s-natural,
+#c-white:checked ~ .pro-stage .s-white,
+#c-black:checked ~ .pro-stage .s-black {
+  box-shadow: 0 0 0 2px #000000, 0 0 0 4px var(--apple-blue);
+}
+
+#c-natural:checked ~ .pro-stage .pro-phone {
+  border-color: #c2bcb2;
+  background: linear-gradient(155deg, #2b2a28 0%, #0d0d0f 65%);
+  box-shadow: 0 0 60px rgba(194, 188, 178, 0.35);
+}
+
+#c-white:checked ~ .pro-stage .pro-phone {
+  border-color: #f2f1ed;
+  background: linear-gradient(155deg, #3a3a3c 0%, #141416 65%);
+  box-shadow: 0 0 60px rgba(242, 241, 237, 0.3);
+}
+
+#c-black:checked ~ .pro-stage .pro-phone {
+  border-color: #48484a;
+  background: linear-gradient(155deg, #1c1c1e 0%, #000000 70%);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.14);
+}
+
+/* HERO 2: iPhone 16 */
+.hero-16 {
+  background: linear-gradient(180deg, #121c44 0%, #374fa8 55%, #b4c5f7 100%);
+  color: #ffffff;
+}
+
+.iphone16-visual {
+  margin-top: 32px;
+  width: 210px;
+  height: 240px;
+  border-radius: 38px 38px 0 0;
+  background: linear-gradient(145deg, #6b85e8, #4661c9);
+  border: 5px solid rgba(255, 255, 255, 0.35);
+  border-bottom: none;
+  padding: 22px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.camera-pill {
+  width: 48px;
+  height: 98px;
+  border-radius: 24px;
+  background: rgba(20, 30, 80, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 0;
+}
+
+.lens {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3d4870, #090c18 70%);
+  border: 3px solid #2b386b;
+}
+
+/* HERO 3: Apple Watch */
+.hero-watch {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.watch-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.watch-series {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-dark);
+  margin-top: 2px;
+}
+
+.dark-sub {
+  color: var(--text-dark);
+}
+
+.watch-visual {
+  margin-top: 28px;
+}
+
+.watch-case {
+  width: 170px;
+  height: 205px;
+  border-radius: 42px;
+  background: #1d1d1f;
+  padding: 12px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+.watch-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 30%, #ff9f0a, #bf4800 55%, #000000 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-time {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.watch-crown {
+  position: absolute;
+  right: -8px;
+  top: 46px;
+  width: 8px;
+  height: 36px;
+  border-radius: 0 4px 4px 0;
+  background: #3a3a3c;
+}
+
+/* QUICK-SPEC DRAWERS (Hidden until Navbar Toggle is Checked) */
+.spec-drawer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(10px);
+  transition: all 0.35s ease;
+}
+
+.dark-drawer {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.light-drawer {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text-dark);
+}
+
+.spec-drawer span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 2px;
+}
+
+.spec-drawer strong {
+  font-size: 13px;
+}
+
+#quick-specs:checked ~ main .spec-drawer {
+  opacity: 1;
+  max-height: 140px;
+  transform: translateY(0);
+}
+
+/* 4. EXACT APPLE 2x2 PROMO GRID */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.promo-tile {
+  min-height: 500px;
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.promo-tile h3 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.promo-tile p {
+  font-size: 1.2rem;
+  margin: 6px 0 16px;
+}
+
+.tile-light {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.tile-dark {
+  background: #000000;
+  color: var(--text-light);
+}
+
+.tile-airpods {
+  background: linear-gradient(180deg, #e8edf2 0%, #f5f5f7 100%);
+  color: var(--text-dark);
+}
+
+/* Mini CSS Hardware Graphics for Tiles */
+.mini-mac {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-screen {
+  width: 240px;
+  height: 150px;
+  border-radius: 12px 12px 0 0;
+  border: 6px solid #1d1d1f;
+  background: linear-gradient(135deg, #0071e3, #5e5ce6, #bf5af2);
+}
+
+.mini-base {
+  width: 290px;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(to bottom, #d2d2d7, #86868b);
+}
+
+.mini-ipad {
+  margin-top: auto;
+  width: 230px;
+  height: 165px;
+  border-radius: 14px;
+  border: 6px solid #2c2c2e;
+  background: radial-gradient(circle at 60% 40%, #ff375f, #5e5ce6 55%, #000000 95%);
+  box-shadow: 0 14px 36px rgba(94, 92, 230, 0.35);
+}
+
+.tile-spec {
+  margin-top: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+}
+
+.light-pill {
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--text-dark);
+}
+
+.dark-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+#quick-specs:checked ~ main .tile-spec {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. EXACT APPLE FOOTER */
+.apple-footer {
+  background: var(--bg-light);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 20px 22px 28px;
+}
+
+.footer-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.footnotes {
+  border-bottom: 1px solid #d2d2d7;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.footnotes p + p {
+  margin-top: 8px;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+.footer-cols h4 {
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.footer-cols ul {
+  list-style: none;
+}
+
+.footer-cols li {
+  margin-bottom: 8px;
+}
+
+.footer-cols a {
+  color: #424245;
+  text-decoration: none;
+}
+
+.footer-cols a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.legal-links a {
+  color: #424245;
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 834px) {
+  .nav-list {
+    display: none;
+  }
+
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-drawer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
